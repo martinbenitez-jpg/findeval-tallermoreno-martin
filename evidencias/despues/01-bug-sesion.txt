@@ -1,0 +1,31 @@
+# Login con credenciales validas
+HTTP/1.1 302 Found
+Server: nginx/1.30.9
+Date: Thu, 10 Dec 2026 01:54:06 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.3.37
+Set-Cookie: PHPSESSID=5dd7c19a52b59db9a4e5704c1f1d0656; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: panel.php
+
+
+# Acceso a panel.php con la sesion obtenida
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+Date: Thu, 10 Dec 2026 01:54:06 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.3.37
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Panel de citas — Taller Moreno</title></head>
+<body>
