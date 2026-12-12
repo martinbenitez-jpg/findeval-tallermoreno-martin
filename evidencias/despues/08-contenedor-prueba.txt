@@ -1,0 +1,5 @@
+NAMES            PORTS
+test-publicado   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+deploy-proxy-1   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+deploy-php-1     9000/tcp
+deploy-db-1      3306/tcp

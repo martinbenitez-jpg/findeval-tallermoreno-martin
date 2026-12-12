@@ -1,0 +1,15 @@
+# servicio tras reiniciar
+active
+
+# reglas DOCKER-USER tras reiniciar
+Chain DOCKER-USER (1 references)
+num  target     prot opt source               destination         
+1    ACCEPT     all  --  0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2    ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            ctorigdstport 80
+3    DROP       all  --  0.0.0.0/0            0.0.0.0/0           
+
+# contenedores
+NAME             IMAGE          COMMAND                  SERVICE   CREATED       STATUS              PORTS
+deploy-db-1      mariadb:lts    "docker-entrypoint.s…"   db        2 hours ago   Up About a minute   3306/tcp
+deploy-php-1     deploy-php     "docker-php-entrypoi…"   php       2 hours ago   Up About a minute   9000/tcp
+deploy-proxy-1   deploy-proxy   "apache2ctl -D FOREG…"   proxy     2 hours ago   Up About a minute   0.0.0.0:80->80/tcp, [::]:80->80/tcp

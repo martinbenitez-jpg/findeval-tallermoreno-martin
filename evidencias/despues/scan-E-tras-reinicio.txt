@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 21:02:52 GMT
+Server: Apache/2.4.58 (Ubuntu)
+X-Powered-By: PHP/8.3.37
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=94d1f9778a71ee286d0228475673a41c; path=/
+Content-Type: text/html; charset=UTF-8
+

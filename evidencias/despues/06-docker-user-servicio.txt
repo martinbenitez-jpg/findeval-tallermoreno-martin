@@ -1,0 +1,19 @@
+# estado del servicio
+● docker-user-firewall.service - Reglas DOCKER-USER (firewall del trafico hacia contenedores)
+     Loaded: loaded (/etc/systemd/system/docker-user-firewall.service; enabled; preset: enabled)
+     Active: active (exited) since Sat 2026-12-12 20:55:09 UTC; 13s ago
+ Invocation: 7a8f743046cc42f2b7ad0735f17b18ed
+    Process: 5206 ExecStart=/usr/local/sbin/docker-user-firewall.sh (code=exited, status=0/SUCCESS)
+   Main PID: 5206 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.7M
+        CPU: 15ms
+
+dic 12 20:55:09 tallermorenostack systemd[1]: Starting docker-user-firewall.service - Reglas DOCKER-USER (firewall del trafico hacia contenedores)...
+dic 12 20:55:09 tallermorenostack systemd[1]: Finished docker-user-firewall.service - Reglas DOCKER-USER (firewall del trafico hacia contenedores).
+
+# reglas DOCKER-USER
+Chain DOCKER-USER (1 references)
+num  target     prot opt source               destination         
+1    ACCEPT     all  --  0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2    ACCEPT     tcp  --  0.0.0.0/0            0.0.0.0/0            ctorigdstport 80
+3    DROP       all  --  0.0.0.0/0            0.0.0.0/0           

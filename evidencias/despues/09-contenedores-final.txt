@@ -1,0 +1,4 @@
+NAMES            STATUS
+deploy-proxy-1   Up 7 minutes
+deploy-php-1     Up 7 minutes
+deploy-db-1      Up 7 minutes

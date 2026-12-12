@@ -1,0 +1,7 @@
+# ADR-005: reglas de DOCKER-USER persistentes con un servicio de systemd
+- Contexto: las pruebas del punto 9 demostraron que ufw no filtra los puertos publicados por Docker (prueba B). Las reglas manuales de DOCKER-USER (prueba D2) cerraban el hueco pero se perdian al reiniciar.
+- Decision: script /usr/local/sbin/docker-user-firewall.sh (ESTABLISHED, puertos publicos permitidos por la interfaz externa, DROP del resto) lanzado por docker-user-firewall.service, que arranca despues de Docker (After, Requires) y se repite si Docker se reinicia (PartOf).
+- Motivos: DOCKER-USER es la cadena que Docker reserva al administrador y no modifica; el script borra y recrea las reglas, asi es idempotente (sin duplicados, como paso en la prueba manual); la lista PUBLIC_PORTS hace que anadir el 443 sea un cambio de una linea.
+- Alternativas descartadas: iptables-persistent (restaura reglas antes de que exista la cadena de Docker); publicar solo en una IP en cada compose (prueba D1: sirve, pero depende de que nadie se equivoque en un fichero); nftables propio (Docker usa iptables).
+- Limitaciones: tras arrancar Docker hay unos segundos hasta que se aplican las reglas, en los que un puerto mal publicado estaria expuesto (aqui solo se publica el 80, publico a proposito); el nombre de la interfaz externa (ens33) esta fijado en el script; solo se cubre IPv4: IPv6 queda pendiente de comprobar.
+- Evidencia: evidencias/despues/06-docker-user-servicio.txt, 07-tras-reinicio.txt, scan-E-tras-reinicio.txt
