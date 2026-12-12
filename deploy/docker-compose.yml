@@ -12,12 +12,13 @@ services:
   proxy:
     build: ./proxy
     restart: unless-stopped
-    ports: ["80:80"]
+    ports: ["80:80", "443:443"]
     networks:
       edge:    {ipv4_address: 172.30.0.2}
       app_net: {ipv4_address: 172.30.1.2}
     volumes:
       - ..:/var/www/html:ro
+      - /etc/ssl/taller:/etc/ssl/taller:ro
     depends_on: [php]
   php:
     build: ./php

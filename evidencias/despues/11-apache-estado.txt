@@ -1,0 +1,38 @@
+# sintaxis de la configuracion
+Syntax OK
+
+# modulo ssl cargado
+ ssl_module (shared)
+
+# virtualhost activo
+<VirtualHost *:80>
+    ServerName taller.lab
+    Redirect permanent / https://taller.lab/
+    ErrorLog ${APACHE_LOG_DIR}/app_error.log
+    CustomLog ${APACHE_LOG_DIR}/app_access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName taller.lab
+    DocumentRoot /var/www/html
+    DirectoryIndex login.php
+
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/taller/taller.crt
+    SSLCertificateKeyFile /etc/ssl/taller/taller.key
+    SSLProtocol -all +TLSv1.2 +TLSv1.3
+    SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384
+    SSLHonorCipherOrder off
+    SSLCompression off
+
+    <FilesMatch \.php$>
+        SetHandler "proxy:fcgi://php:9000"
+    </FilesMatch>
+
+    ErrorLog ${APACHE_LOG_DIR}/app_error.log
+    CustomLog ${APACHE_LOG_DIR}/app_access.log combined
+</VirtualHost>
+
+# error.log
+[Sat Dec 12 21:37:02.943442 2026] [mpm_event:notice] [pid 14:tid 128595050362752] AH00489: Apache/2.4.58 (Ubuntu) OpenSSL/3.0.13 configured -- resuming normal operations
+[Sat Dec 12 21:37:02.943510 2026] [core:notice] [pid 14:tid 128595050362752] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'

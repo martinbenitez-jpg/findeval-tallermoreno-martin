@@ -1,0 +1,10 @@
+# verificacion contra la CA
+taller.crt: OK
+
+# datos del certificado
+subject=O=Taller Moreno Lab, CN=taller.lab
+issuer=O=Taller Moreno Lab, CN=Taller Moreno Lab CA
+notBefore=Dec 12 21:22:21 2026 GMT
+notAfter=Dec 12 21:22:21 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:taller.lab, IP Address:192.168.13.134, IP Address:10.10.10.10

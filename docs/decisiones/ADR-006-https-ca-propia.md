@@ -1,0 +1,7 @@
+# ADR-006: HTTPS con CA propia, TLS 1.2/1.3 y redireccion canonica
+- Contexto: sin HTTPS, contrasenas y cookies de sesion viajan en claro (checklist, seccion 5). El laboratorio no tiene dominio publico.
+- Decision: CA propia (ECDSA P-256) creada en la VM de gestion; certificado del servidor de 1 ano con SAN (taller.lab y las dos IP del stack); Apache con TLS 1.2 y 1.3, cifrados de la configuracion "intermediate" de Mozilla, SSLCompression off, y redireccion permanente de 80 a https://taller.lab/.
+- Motivos: certbot exige un dominio publico validable, imposible en el laboratorio; la CA vive en gestion y no en el stack porque quien comprometa el servidor publico no debe poder emitir certificados, incluidos los de cliente que protegeran el panel (punto 7); ECDSA P-256 da claves cortas y rapidas con compatibilidad amplia; TLS 1.0 y 1.1 estan obsoletos (RFC 8996); la compresion TLS permite el ataque CRIME; el certificado lleva nombre y no solo IP porque la IP externa viene por DHCP.
+- Contras asumidos: los navegadores no confian en la CA hasta importarla; la clave privada del servidor no lleva contrasena para que Apache arranque solo tras un reinicio (ADR-003), y se mitiga con permisos 600 de root y guardandola fuera del repositorio (/etc/ssl/taller, montada en solo lectura); caduca en un ano y la renovacion es manual.
+- En produccion real: dominio publico con certbot y renovacion automatica.
+- Evidencia: evidencias/despues/prueba-https.txt, prueba-https-sin-ca.txt, tls-versiones.txt, 11-apache-estado.txt, 10-docker-user-con-443.txt

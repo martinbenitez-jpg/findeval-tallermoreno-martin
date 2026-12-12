@@ -1,0 +1,5 @@
+subject=O=Taller Moreno Lab, CN=Taller Moreno Lab CA
+issuer=O=Taller Moreno Lab, CN=Taller Moreno Lab CA
+notBefore=Dec 12 21:18:59 2026 GMT
+notAfter=Dec 11 21:18:59 2031 GMT
+sha256 Fingerprint=1F:53:CA:AC:E8:D4:89:82:15:CE:92:59:0F:1D:4E:4D:2A:5B:20:87:E0:E1:5C:69:F0:45:55:DA:58:5E:63:45
