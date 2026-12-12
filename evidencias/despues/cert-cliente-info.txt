@@ -1,0 +1,10 @@
+# certificado de cliente
+subject=O=Taller Moreno Lab, CN=admin-taller
+issuer=O=Taller Moreno Lab, CN=Taller Moreno Lab CA
+notBefore=Dec 12 23:31:48 2026 GMT
+notAfter=Jun 10 23:31:48 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
+
+# verificacion contra la CA
+admin.crt: OK

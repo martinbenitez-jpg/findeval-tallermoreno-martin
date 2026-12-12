@@ -1,0 +1,26 @@
+# 1. Sin certificado de cliente, por la red de gestion (debe fallar en el handshake)
+codigo de salida: 56
+
+# 2. Con certificado, por la red de gestion (debe dar 200)
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 23:35:38 GMT
+Server: Apache/2.4.58 (Ubuntu)
+X-Powered-By: PHP/8.3.37
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=e8fc84e991590fc06e17cf75ca535a66; path=/
+Content-Type: text/html; charset=UTF-8
+
+codigo de salida: 0
+
+# 3. Con certificado, pero por la interfaz externa (debe dar 403)
+HTTP/1.1 403 Forbidden
+Date: Sat, 12 Dec 2026 23:35:38 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Content-Type: text/html; charset=iso-8859-1
+
+codigo de salida: 0
+
+# 4. Sin certificado, por la interfaz externa (debe fallar en el handshake)
+codigo de salida: 56
