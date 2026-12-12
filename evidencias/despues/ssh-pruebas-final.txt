@@ -1,0 +1,8 @@
+# 1. Con clave desde gestion (debe funcionar)
+tallermorenostack
+
+# 2. Con contrasena (debe fallar)
+stack@10.10.10.10: Permission denied (publickey).
+
+# 3. Por la interfaz externa 192.168.13.134 (debe fallar)
+ssh: connect to host 192.168.13.134 port 22: Connection timed out

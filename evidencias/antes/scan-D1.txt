@@ -1,0 +1,13 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-12-12 19:30 +0000
+Nmap scan report for 192.168.13.134
+Host is up (0.00088s latency).
+
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   open     http
+443/tcp  filtered https
+3306/tcp filtered mysql
+8081/tcp filtered blackice-icecap
+9000/tcp filtered cslistener
+
+Nmap done: 1 IP address (1 host up) scanned in 1.72 seconds

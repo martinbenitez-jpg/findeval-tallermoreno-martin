@@ -1,0 +1,10 @@
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    10.10.10.2                
+[ 2] 22/tcp                     ALLOW IN    Anywhere                   # TEMPORAL, se elimina al cerrar el SSH
+[ 3] 80/tcp                     ALLOW IN    Anywhere                  
+[ 4] 22/tcp (v6)                ALLOW IN    Anywhere (v6)              # TEMPORAL, se elimina al cerrar el SSH
+[ 5] 80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
