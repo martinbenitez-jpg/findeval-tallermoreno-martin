@@ -1,0 +1,21 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.37
+Configuration: /app/phpunit.xml
+
+.........                                                           9 / 9 (100%)
+
+Time: 00:00.140, Memory: 8.00 MB
+
+Base Datos
+ ✔ Conecta con el usuario de la aplicacion
+ ✔ Existen las tablas del negocio
+ ✔ Citas tiene las columnas que usa el panel
+ ✔ Se puede actualizar observaciones y revertir
+ ✔ El usuario no puede crear tablas
+ ✔ El usuario no puede leer el catalogo de usuarios
+ ✔ El usuario no puede usar otra base de datos
+ ✔ El usuario no puede leer ficheros del servidor
+ ✔ Los privilegios son solo los necesarios
+
+OK (9 tests, 18 assertions)

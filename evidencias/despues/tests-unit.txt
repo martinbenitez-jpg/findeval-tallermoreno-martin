@@ -1,0 +1,39 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.37
+Configuration: /app/phpunit.xml
+
+...........................                                       27 / 27 (100%)
+
+Time: 00:00.018, Memory: 8.00 MB
+
+Tarifas
+ ✔ Tarifa por tipo with data set "revision"
+ ✔ Tarifa por tipo with data set "frenos"
+ ✔ Tarifa por tipo with data set "emision"
+ ✔ Tarifa por tipo with data set "diagnostico"
+ ✔ Tarifa por tipo with data set "desconocido"
+ ✔ Tarifa por tipo with data set "vacio"
+ ✔ Tarifa por tipo with data set "mayusculas"
+ ✔ Tarifa por tipo with data set "null"
+ ✔ Tarifa por tipo with data set "entero cero"
+ ✔ Tipo booleano true coincide con el primer caso
+ ✔ Calcular precio with data set "sin mano de obra"
+ ✔ Calcular precio with data set "una hora de mano de obra"
+ ✔ Calcular precio with data set "media hora, frenos"
+ ✔ Calcular precio with data set "45 min, diagnostico"
+ ✔ Calcular precio with data set "tipo desconocido solo mano obra"
+ ✔ Calcular precio with data set "redondeo hacia arriba"
+ ✔ Calcular precio with data set "redondeo un minuto"
+ ✔ Calcular precio with data set "minutos negativos valen cero"
+ ✔ Calcular precio with data set "fidelidad 2: sin descuento"
+ ✔ Calcular precio with data set "fidelidad 3: con descuento"
+ ✔ Calcular precio with data set "fidelidad 5: con descuento"
+ ✔ Calcular precio with data set "descuento y redondeo"
+ ✔ Calcular precio with data set "minutos como texto"
+ ✔ Calcular precio with data set "fidelidad como texto"
+ ✔ Calcular precio with data set "minutos decimales se truncan"
+ ✔ Fidelidad por defecto es cero
+ ✔ El resultado tiene como maximo dos decimales
+
+OK (27 tests, 27 assertions)

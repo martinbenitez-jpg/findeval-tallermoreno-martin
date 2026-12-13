@@ -1,0 +1,68 @@
+===== BLOQUE 5 STACK: TESTS  2026-12-13T15:13:20+00:00 =====
+
+## 1. Comprobaciones previas
+Primera linea de tarifas.php: <?php
+Imagen PHP: deploy-php   Red de datos: deploy_data_net
+
+## 2. Ficheros de la suite
+creados: composer.json phpunit.xml tests/ docs/pruebas/tests.md; actualizados .gitignore y .dockerignore
+
+## 3. Instalar PHPUnit con Composer (contenedor efimero)
+composer install OK
+
+## 4. Pruebas unitarias
+unit: OK
+ ✔ Calcular precio with data set "minutos negativos valen cero"
+ ✔ Calcular precio with data set "fidelidad 2: sin descuento"
+ ✔ Calcular precio with data set "fidelidad 3: con descuento"
+ ✔ Calcular precio with data set "fidelidad 5: con descuento"
+ ✔ Calcular precio with data set "descuento y redondeo"
+ ✔ Calcular precio with data set "minutos como texto"
+ ✔ Calcular precio with data set "fidelidad como texto"
+ ✔ Calcular precio with data set "minutos decimales se truncan"
+ ✔ Fidelidad por defecto es cero
+ ✔ El resultado tiene como maximo dos decimales
+
+OK (27 tests, 27 assertions)
+
+## 5. Pruebas de integracion (red interna de la BD, usuario de la aplicacion)
+integration: OK
+.........                                                           9 / 9 (100%)
+
+Time: 00:00.140, Memory: 8.00 MB
+
+Base Datos
+ ✔ Conecta con el usuario de la aplicacion
+ ✔ Existen las tablas del negocio
+ ✔ Citas tiene las columnas que usa el panel
+ ✔ Se puede actualizar observaciones y revertir
+ ✔ El usuario no puede crear tablas
+ ✔ El usuario no puede leer el catalogo de usuarios
+ ✔ El usuario no puede usar otra base de datos
+ ✔ El usuario no puede leer ficheros del servidor
+ ✔ Los privilegios son solo los necesarios
+
+OK (9 tests, 18 assertions)
+
+## 6. Resumen para el informe
+OK (27 tests, 27 assertions)
+OK (9 tests, 18 assertions)
+
+## 7. Carpeta de entrega (lista para comprimir)
+Carpeta de entrega creada en: /home/stack/entrega-tests
+Sin credenciales ni claves detectadas. Contenido:
+./composer.json
+./composer.lock
+./Dockerfile.tests
+./ejecutar-tests.sh
+./phpunit.xml
+./README-TESTS.md
+./resultados/tests-integration.txt
+./resultados/tests-unit.txt
+./setup.sql
+./tarifas.php
+./tests/bootstrap.php
+./tests/Integration/BaseDatosTest.php
+./tests/Unit/TarifasTest.php
+
+## 8. Commit local (sin push)

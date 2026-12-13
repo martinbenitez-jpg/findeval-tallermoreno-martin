@@ -4,3 +4,5 @@ evidencias
 docs
 uploads
 tests
+vendor/
+.phpunit.cache/

@@ -7,3 +7,5 @@ Thumbs.db
 .DS_Store
 uploads/
 deploy/.env
+vendor/
+.phpunit.cache/
