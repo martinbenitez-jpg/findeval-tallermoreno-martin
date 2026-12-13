@@ -1,0 +1,55 @@
+===== BLOQUE 2a GESTION  2026-12-13T02:31:25+00:00 =====
+
+## Virtualhost comodin
+Host desconocido por HTTPS                       esperado=^403$        obtenido=403   OK
+Acceso por IP por HTTPS                          esperado=^403$        obtenido=403   OK
+Acceso por IP por HTTP                           esperado=^403$        obtenido=403   OK
+taller.lab HTTP redirige                         esperado=^301$        obtenido=301   OK
+
+## mTLS
+Sin certificado de cliente                       esperado=^000$        obtenido=000   OK
+
+## Metodos HTTP
+PUT                                              esperado=^403$        obtenido=403   OK
+DELETE                                           esperado=^403$        obtenido=403   OK
+OPTIONS                                          esperado=^403$        obtenido=403   OK
+PATCH                                            esperado=^403$        obtenido=403   OK
+TRACE                                            esperado=^(403|405)$  obtenido=403   OK
+GET                                              esperado=^200$        obtenido=200   OK
+HEAD                                             esperado=^200$        obtenido=200   OK
+
+## Cabeceras
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 02:31:25 GMT
+Server: Apache
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=bb70ae1ed8c454a33aefe97564fd48df; path=/; secure; HttpOnly; SameSite=Lax
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'
+Content-Type: text/html; charset=UTF-8
+
+OK: sin X-Powered-By
+OK: sin version en Server
+OK: CSP presente
+
+## Rutas que no deben responder
+/.git/HEAD                                       esperado=^404$        obtenido=404   OK
+/deploy/                                         esperado=^404$        obtenido=404   OK
+/docs/                                           esperado=^404$        obtenido=404   OK
+/evidencias/                                     esperado=^404$        obtenido=404   OK
+/setup.sql                                       esperado=^404$        obtenido=404   OK
+/README.md                                       esperado=^404$        obtenido=404   OK
+/info.php                                        esperado=^404$        obtenido=404   OK
+/presupuestos/                                   esperado=^403$        obtenido=403   OK
+/uploads/                                        esperado=^403$        obtenido=403   OK
+
+## La aplicacion sigue funcionando
+login                                            esperado=^302$        obtenido=302   OK
+panel                                            esperado=^200$        obtenido=200   OK
+
+RESULTADO: 0 comprobacion(es) fallida(s)

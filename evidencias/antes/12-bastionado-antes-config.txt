@@ -1,0 +1,19 @@
+# Apache: valores actuales
+Timeout 300
+KeepAlive On
+MaxKeepAliveRequests 100
+KeepAliveTimeout 5
+ autoindex_module (shared)
+ reqtimeout_module (shared)
+ status_module (shared)
+export APACHE_RUN_USER=www-data
+
+# PHP: valores actuales
+display_errors => STDOUT => STDOUT
+expose_php => On => On
+log_errors => Off => Off
+post_max_size => 8M => 8M
+upload_max_filesize => 2M => 2M
+session.cookie_httponly => Off => Off
+session.cookie_samesite => no value => no value
+session.cookie_secure => Off => Off

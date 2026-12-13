@@ -1,0 +1,78 @@
+===== BLOQUE 2a STACK  2026-12-13T02:28:08+00:00 =====
+
+## 1. Virtualhost comodin (checklist 7)
+16:COPY 000-catchall.conf /etc/apache2/sites-available/000-catchall.conf
+17:RUN a2ensite 000-catchall
+
+## 2. Logs a disco del host con rotacion (checklist 9)
+21:      - /var/log/taller/apache:/var/log/apache2
+-- simulacion logrotate:
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+Creating new state
+
+Handling 1 logs
+
+rotating pattern: /var/log/taller/apache/*.log after 1 days empty log files are not rotated, (14 rotations), old logs are removed
+considering log /var/log/taller/apache/*.log
+  log /var/log/taller/apache/*.log does not exist -- skipping
+Creating new state
+
+## 3. Actualizaciones automaticas del host (checklist 11)
+unattended-upgrades instalado
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+temporizador apt-daily-upgrade: enabled
+-- simulacion:
+
+## 4. Reconstruir el proxy
+build OK
+NAME             IMAGE                                                                     COMMAND                  SERVICE   CREATED          STATUS         PORTS
+deploy-db-1      mariadb:lts                                                               "docker-entrypoint.s…"   db        7 hours ago      Up 6 hours     3306/tcp
+deploy-php-1     sha256:da923db98e78b4d066ecbc075bbd86d2623330d031aa598a0d44c451cd79bf73   "docker-php-entrypoi…"   php       2 hours ago      Up 2 hours     9000/tcp
+deploy-proxy-1   deploy-proxy                                                              "apache2ctl -D FOREG…"   proxy     15 seconds ago   Up 4 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+-- apache2ctl -t:
+Syntax OK
+-- virtualhosts (el primero de cada puerto es el 'por defecto'):
+VirtualHost configuration:
+*:80                   is a NameVirtualHost
+         default server default.invalid (/etc/apache2/sites-enabled/000-catchall.conf:1)
+         port 80 namevhost default.invalid (/etc/apache2/sites-enabled/000-catchall.conf:1)
+         port 80 namevhost taller.lab (/etc/apache2/sites-enabled/tallermoreno.conf:1)
+*:443                  is a NameVirtualHost
+         default server default.invalid (/etc/apache2/sites-enabled/000-catchall.conf:11)
+         port 443 namevhost default.invalid (/etc/apache2/sites-enabled/000-catchall.conf:11)
+         port 443 namevhost taller.lab (/etc/apache2/sites-enabled/tallermoreno.conf:8)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex watchdog-callback: using_defaults
+Mutex rewrite-map: using_defaults
+Mutex ssl-stapling-refresh: using_defaults
+Mutex ssl-stapling: using_defaults
+Mutex proxy: using_defaults
+Mutex ssl-cache: using_defaults
+Mutex default: dir="/var/run/apache2/" mechanism=default 
+PidFile: "/var/run/apache2/apache2.pid"
+
+## 5. Logs en el host
+total 16
+drwxr-x--- 2 root root 4096 Dec 13 02:28 .
+drwxr-x--- 3 root root 4096 Dec 13 02:28 ..
+-rw-r--r-- 1 root root    0 Dec 13 02:28 app_access.log
+-rw-r--r-- 1 root root    0 Dec 13 02:28 app_error.log
+-rw-r--r-- 1 root root    0 Dec 13 02:28 catchall_access.log
+-rw-r--r-- 1 root root  354 Dec 13 02:28 catchall_error.log
+-rw-r--r-- 1 root root  304 Dec 13 02:28 error.log
+-rw-r--r-- 1 root root    0 Dec 13 02:28 other_vhosts_access.log
+-- ultimas lineas de app_access.log:
+
+## 6. ADR-009
+ADR-009 escrito
+
+## 7. Script de commit seguro (lo usa el script de gestion al final)
+creado deploy/scripts/commit-seguro.sh
+
+===== FIN STACK. Ahora ejecuta el script en GESTION. =====

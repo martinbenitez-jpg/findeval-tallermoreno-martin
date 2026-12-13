@@ -17,17 +17,19 @@ services:
       edge:    {ipv4_address: 172.30.0.2}
       app_net: {ipv4_address: 172.30.1.2}
     volumes:
-      - ..:/var/www/html:ro
       - /etc/ssl/taller:/etc/ssl/taller:ro
+      - /var/log/taller/apache:/var/log/apache2
     depends_on: [php]
   php:
-    build: ./php
+    build:
+      context: ..
+      dockerfile: deploy/php/Dockerfile
     restart: unless-stopped
     networks:
       app_net:  {ipv4_address: 172.30.1.3}
       data_net: {ipv4_address: 172.30.2.3}
     volumes:
-      - ..:/var/www/html
+      - ../uploads:/var/www/html/uploads
     depends_on: [db]
   db:
     image: mariadb:lts
