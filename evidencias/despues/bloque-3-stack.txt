@@ -1,0 +1,62 @@
+===== BLOQUE 3 STACK  2026-12-13T03:23:57+00:00 =====
+
+## 1. Estado ANTES (nombres, sin contrasenas)
+BD=tallermoreno  usuario_app=tallermoreno
+User	Host
+root	%
+tallermoreno	%
+healthcheck	127.0.0.1
+healthcheck	::1
+healthcheck	localhost
+mariadb.sys	localhost
+root	localhost
+Grants for tallermoreno@%
+GRANT USAGE ON *.* TO `tallermoreno`@`%` IDENTIFIED BY PASSWORD '*1CF20A7E03C15FA255FEC51C816F35EBD9C7DABD'
+GRANT ALL PRIVILEGES ON `tallermoreno`.* TO `tallermoreno`@`%`
+
+## 2. Aplicar minimos privilegios
+SQL aplicado
+
+## 3. Estado DESPUES
+User	Host
+tallermoreno	%
+healthcheck	127.0.0.1
+healthcheck	::1
+healthcheck	localhost
+mariadb.sys	localhost
+root	localhost
+Grants for tallermoreno@%
+GRANT USAGE ON *.* TO `tallermoreno`@`%` IDENTIFIED BY PASSWORD '*1CF20A7E03C15FA255FEC51C816F35EBD9C7DABD'
+GRANT SELECT, INSERT, UPDATE, DELETE ON `tallermoreno`.* TO `tallermoreno`@`%`
+
+## 4. Pruebas desde el usuario de la aplicacion
+-- SHOW TABLES (debe funcionar):
+Tables_in_tallermoreno
+citas
+clientes
+personal
+-- CREATE TABLE (debe estar denegado):
+--------------
+CREATE TABLE zz_prueba (i INT)
+--------------
+
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'tallermoreno'@'localhost' for table `tallermoreno`.`zz_prueba`
+OK: DDL denegado
+-- root por red (debe estar denegado):
+ERROR 1045 (28000): Access denied for user 'root'@'172.30.2.2' (using password: YES)
+OK: root remoto denegado
+
+## 5. Como lee la app su configuracion (solo NOMBRES, sin valores)
+define('DB_HOST'
+define('DB_USER'
+define('DB_PASS'
+define('DB_NAME'
+define('APP_SECRET'
+define('RUTA_PRESUPUESTOS'
+define('RUTA_UPLOADS'
+
+## 6. ADR-011
+ADR-011 escrito
+preparado ~/commit-seguro.sh
+
+===== FIN STACK (fallos: 0). Ahora ejecuta el script en GESTION. =====

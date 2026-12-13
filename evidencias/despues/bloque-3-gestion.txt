@@ -1,0 +1,5 @@
+===== BLOQUE 3 GESTION  2026-12-13T03:24:33+00:00 =====
+## La aplicacion funciona con la BD en minimos privilegios (lectura de usuarios y panel)
+login (SELECT en usuarios)               esperado=^302$    obtenido=302   OK
+panel (SELECT)                           esperado=^200$    obtenido=200   OK
+RESULTADO: 0 comprobacion(es) fallida(s)
