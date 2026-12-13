@@ -10,11 +10,20 @@ if (empty($_SESSION['usuario'])) {
 
 $mensaje = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['foto'])) {
-    $destino = RUTA_UPLOADS . '/' . $_FILES['foto']['name'];
-    if (move_uploaded_file($_FILES['foto']['tmp_name'], $destino)) {
-        $mensaje = 'Foto guardada: ' . htmlspecialchars($_FILES['foto']['name']);
+    $tipos_permitidos = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $tipo_real = finfo_file($finfo, $_FILES['foto']['tmp_name']);
+    finfo_close($finfo);
+    $nombre_seguro = basename($_FILES['foto']['name']);
+    if (!in_array($tipo_real, $tipos_permitidos, true)) {
+        $mensaje = 'Tipo de fichero no permitido';
     } else {
-        $mensaje = 'No se pudo guardar la foto';
+        $destino = RUTA_UPLOADS . '/' . $nombre_seguro;
+        if (move_uploaded_file($_FILES['foto']['tmp_name'], $destino)) {
+            $mensaje = 'Foto guardada: ' . htmlspecialchars($nombre_seguro);
+        } else {
+            $mensaje = 'No se pudo guardar la foto';
+        }
     }
 }
 ?>
