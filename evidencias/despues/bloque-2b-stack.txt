@@ -1,0 +1,11 @@
+===== BLOQUE 2b STACK  2026-12-13T03:04:50+00:00 =====
+
+## 1. Configuracion de mod_evasive (checklist 4)
+creado evasive-tuning.conf
+
+## 2. Dockerfile del proxy (se reescribe completo)
+
+## 3. Script de verificacion de logs (lo ejecuta gestion por ssh y se borra solo)
+creado ~/verif-2b.sh
+
+## 4. Reconstruir el proxy

@@ -1,4 +1,4 @@
-===== BLOQUE 2a GESTION  2026-12-13T02:31:25+00:00 =====
+===== BLOQUE 2a GESTION  2026-12-13T03:06:01+00:00 =====
 
 ## Virtualhost comodin
 Host desconocido por HTTPS                       esperado=^403$        obtenido=403   OK
@@ -20,12 +20,12 @@ HEAD                                             esperado=^200$        obtenido=
 
 ## Cabeceras
 HTTP/1.1 200 OK
-Date: Sun, 13 Dec 2026 02:31:25 GMT
+Date: Sun, 13 Dec 2026 03:06:01 GMT
 Server: Apache
 Expires: Thu, 19 Nov 1981 08:52:00 GMT
 Cache-Control: no-store, no-cache, must-revalidate
 Pragma: no-cache
-Set-Cookie: PHPSESSID=bb70ae1ed8c454a33aefe97564fd48df; path=/; secure; HttpOnly; SameSite=Lax
+Set-Cookie: PHPSESSID=d78c664c38bd120ad1221e3bda1e18db; path=/; secure; HttpOnly; SameSite=Lax
 X-Content-Type-Options: nosniff
 X-Frame-Options: SAMEORIGIN
 Referrer-Policy: strict-origin-when-cross-origin
