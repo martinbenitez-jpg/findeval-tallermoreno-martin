@@ -1,4 +1,4 @@
-===== BLOQUE 2b STACK  2026-12-13T03:04:50+00:00 =====
+===== BLOQUE 2b STACK  2026-12-13T03:06:28+00:00 =====
 
 ## 1. Configuracion de mod_evasive (checklist 4)
 creado evasive-tuning.conf
@@ -9,3 +9,23 @@ creado evasive-tuning.conf
 creado ~/verif-2b.sh
 
 ## 4. Reconstruir el proxy
+build OK
+NAME             IMAGE                                                                     COMMAND                  SERVICE   CREATED          STATUS         PORTS
+deploy-db-1      mariadb:lts                                                               "docker-entrypoint.s…"   db        8 hours ago      Up 6 hours     3306/tcp
+deploy-php-1     sha256:da923db98e78b4d066ecbc075bbd86d2623330d031aa598a0d44c451cd79bf73   "docker-php-entrypoi…"   php       2 hours ago      Up 2 hours     9000/tcp
+deploy-proxy-1   deploy-proxy                                                              "apache2ctl -D FOREG…"   proxy     18 seconds ago   Up 5 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+-- apache2ctl -t:
+Syntax OK
+-- modulos cargados:
+ evasive20_module (shared)
+ security2_module (shared)
+-- modo del motor ModSecurity:
+SecRuleEngine DetectionOnly
+-- ficheros de reglas CRS:
+52
+
+## 5. ADR-010
+ADR-010 escrito
+preparado ~/commit-seguro.sh
+
+===== FIN STACK (fallos: 0). Ahora ejecuta el script en GESTION. =====

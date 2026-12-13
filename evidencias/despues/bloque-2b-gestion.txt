@@ -1,0 +1,29 @@
+===== BLOQUE 2b GESTION  2026-12-13T03:21:20+00:00 =====
+
+## Ataques de prueba (en DetectionOnly NO deben bloquearse: se espera 200/302, no 403)
+SQLi en query string                               esperado=^(200|302)$    obtenido=200   OK
+XSS en query string                                esperado=^(200|302)$    obtenido=200   OK
+Path traversal                                     esperado=^(200|302|404|500)$ obtenido=200   OK
+SQLi en POST de login                              esperado=^(200|302)$    obtenido=200   OK
+
+## Verificacion en stack de que ModSecurity registro los ataques (pedira la contrasena sudo de stack)
+Reglas CRS distintas registradas (941 XSS, 942 SQLi, 930 traversal): 7
+     24 [id "930110"] [msg "Path Traversal Attack (/../)"]
+     12 [id "942100"] [msg "SQL Injection Attack Detected via libinjection"]
+     12 [id "930100"] [msg "Path Traversal Attack (/../)"]
+      6 [id "941160"] [msg "NoScript XSS InjectionChecker: HTML Injection"]
+      6 [id "941110"] [msg "XSS Filter - Category 1: Script Tag Vector"]
+      6 [id "941100"] [msg "XSS Attack Detected via libinjection"]
+      6 [id "930120"] [msg "OS File Access Attempt"]
+OK: ModSecurity/CRS registra los ataques
+
+## mod_evasive: rafaga de 150 peticiones, 40 en paralelo (se espera al menos un 403)
+Codigos obtenidos:      49 200     101 403 
+OK: mod_evasive bloqueo parte de la rafaga
+Esperando 12 s a que expire el bloqueo...
+
+## La aplicacion sigue funcionando
+login                                              esperado=^302$          obtenido=302   OK
+panel                                              esperado=^200$          obtenido=200   OK
+
+RESULTADO: 0 comprobacion(es) fallida(s)
