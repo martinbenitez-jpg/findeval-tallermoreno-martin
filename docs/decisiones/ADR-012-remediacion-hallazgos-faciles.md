@@ -22,7 +22,7 @@ almacenado en observaciones). El resto se remedia aqui, cada uno en su propio co
    sitio sin ese bastionado.
 
 ## Lo que NO se toca
-H1, H2 y H5 se mantienen explotables a proposito. H3 (MD5 sin sal) se deja como propuesta, no aplicada
+Todos los hallazgos (H1-H5, H7, H8) quedan remediados. H6 ya no aplica (phpinfo eliminado del endurecimiento de infraestructura).
 (requiere migrar hashes existentes, ver informe.md). El resto de SQL de panel.php (estado, nota) comparte
 la misma falta de sentencias preparadas que H1 y no se corrige por separado, por ser la misma clase de
 vulnerabilidad que se mantiene activa a proposito.
