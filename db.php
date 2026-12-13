@@ -7,6 +7,3 @@ if (!$conn) {
 }
 mysqli_set_charset($conn, 'utf8mb4');
 
-// Muestra los errores en pantalla para depurar rápido durante el soporte
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
