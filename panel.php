@@ -9,18 +9,26 @@ if (empty($_SESSION['usuario'])) {
     exit;
 }
 
+$estados_validos = ['pendiente', 'en_taller', 'listo', 'entregado'];
+
 // Cambio de estado de una cita (lo usa el encargado en el mostrador)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cita_id'], $_POST['estado'])) {
-    $id = $_POST['cita_id'];
+    $id = (int) $_POST['cita_id'];
     $estado = $_POST['estado'];
-    mysqli_query($conn, "UPDATE citas SET estado = '$estado' WHERE id = $id");
+    if (in_array($estado, $estados_validos, true)) {
+        $stmt = mysqli_prepare($conn, 'UPDATE citas SET estado = ? WHERE id = ?');
+        mysqli_stmt_bind_param($stmt, 'si', $estado, $id);
+        mysqli_stmt_execute($stmt);
+    }
 }
 
 // Añadir una observación a una cita (el mecánico va apuntando sobre la marcha)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nota_id'], $_POST['nota'])) {
-    $id = $_POST['nota_id'];
+    $id = (int) $_POST['nota_id'];
     $nota = $_POST['nota'];
-    mysqli_query($conn, "UPDATE citas SET observaciones = CONCAT(observaciones, ' $nota') WHERE id = $id");
+    $stmt = mysqli_prepare($conn, "UPDATE citas SET observaciones = CONCAT(observaciones, ' ', ?) WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, 'si', $nota, $id);
+    mysqli_stmt_execute($stmt);
 }
 
 $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado, c.observaciones, cl.nombre AS cliente
@@ -31,18 +39,18 @@ $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado,
 <html lang="es">
 <head><meta charset="utf-8"><title>Panel de citas — Taller Moreno</title></head>
 <body>
-  <h2>Citas de la semana — bienvenido, <?php echo $_SESSION['usuario']; ?></h2>
+  <h2>Citas de la semana — bienvenido, <?php echo htmlspecialchars($_SESSION['usuario'], ENT_QUOTES, 'UTF-8'); ?></h2>
   <table border="1" cellpadding="6">
     <tr><th>Fecha</th><th>Cliente</th><th>Matrícula</th><th>Tipo</th><th>Precio</th><th>Estado</th><th>Observaciones</th></tr>
     <?php while ($fila = mysqli_fetch_assoc($res)) { ?>
     <tr>
-      <td><?php echo $fila['fecha']; ?></td>
-      <td><?php echo $fila['cliente']; ?></td>
-      <td><?php echo $fila['matricula']; ?></td>
-      <td><?php echo $fila['tipo']; ?></td>
+      <td><?php echo htmlspecialchars($fila['fecha'], ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($fila['cliente'], ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($fila['matricula'], ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($fila['tipo'], ENT_QUOTES, 'UTF-8'); ?></td>
       <td><?php echo calcular_precio($fila['tipo'], 60, 2); ?> EUR</td>
-      <td><?php echo $fila['estado']; ?></td>
-      <td><?php echo $fila['observaciones']; ?></td>
+      <td><?php echo htmlspecialchars($fila['estado'], ENT_QUOTES, 'UTF-8'); ?></td>
+      <td><?php echo htmlspecialchars($fila['observaciones'], ENT_QUOTES, 'UTF-8'); ?></td>
     </tr>
     <?php } ?>
   </table>
