@@ -1,0 +1,21 @@
+ /usr/lib/python3/dist-packages/wfuzz/__init__.py:34: UserWarning:Pycurl is not compiled against Openssl. Wfuzz might not work correctly when fuzzing SSL sites. Check Wfuzz's documentation for more information.
+default
+default
+********************************************************
+* Wfuzz 3.1.0 - The Web Fuzzer                         *
+********************************************************
+
+Target: https://taller.lab/FUZZ
+Total requests: 30
+
+=====================================================================
+ID        [0m   Response[0m   Lines [0m   Word    [0m   Chars    [0m   Payload        [0m
+ /usr/lib/python3/dist-packages/wfuzz/wfuzz.py:78: UserWarning:Fatal exception: Pycurl error 56: GnuTLS recv error (-12): A TLS fatal alert has been received.
+=====================================================================
+
+
+Total time: 0
+Processed Requests: 0
+Filtered Requests: 0
+Requests/sec.: 0
+

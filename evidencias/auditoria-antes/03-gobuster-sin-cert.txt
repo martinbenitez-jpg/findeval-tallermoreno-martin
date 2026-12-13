@@ -1,0 +1,1 @@
+2026/12/13 16:41:43 error on running gobuster on https://taller.lab/: unable to connect to https://taller.lab/: Get "https://taller.lab/": remote error: tls: certificate required

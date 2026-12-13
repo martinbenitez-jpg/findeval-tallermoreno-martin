@@ -1,0 +1,42 @@
+===== BLOQUE 6: AUDITORIA ANTES  2026-12-13T16:40:28+00:00 =====
+
+## 1. Reconocimiento SIN certificado (demuestra el requisito 6: nada visible desde fuera)
+|_    open: 443
+|_fcrdns: PASS (taller.lab)
+| unusual-port: 
+|_  WARNING: this script depends on Nmap's service/version detection (-sV)
+| dns-blacklist: 
+|   SPAM
+|     all.spamrats.com - FAIL
+|     list.quorum.to - SPAM
+|_    bl.nszones.com - SPAM
+|_clock-skew: -3s
+
+Post-scan script results:
+| reverse-index: 
+|_  443/tcp: 10.10.10.10
+Nmap done: 1 IP address (1 host up) scanned in 74.44 seconds
+whatweb (sin cert): /usr/bin/whatweb:257:in `require_relative': cannot load such file -- /usr/bin/lib/messages (LoadError)
+	from /usr/bin/whatweb:257:in `<main>'
+gobuster (sin cert), lineas de resultado: 1
+wfuzz (sin cert), lineas de resultado: 21
+Resultado esperado de este bloque: ninguna herramienta obtiene contenido de la aplicacion sin el certificado.
+
+## 2. Explotacion CON certificado (curl: la unica con mTLS fiable entre las herramientas permitidas)
+
+### H1 - Inyeccion SQL en login.php
+H1 CONFIRMADO: el payload evita la autenticacion (redirige a panel.php)
+
+### H2 - Path traversal en presupuesto.php
+H2 CONFIRMADO: se lee /etc/passwd fuera de la carpeta de presupuestos
+
+### H5 - XSS almacenado en las observaciones del panel
+H5 CONFIRMADO: el panel devuelve el script sin escapar
+
+## 3. Correlacion con el WAF (ModSecurity en DetectionOnly: debe registrar, no bloquear)
+Reglas CRS distintas que coinciden con estos ataques: 3
+[sudo: authenticate] Password: 
+sudo: timed out
+Shared connection to 10.10.10.10 closed.
+
+RESULTADO: 0 comprobacion(es) sin confirmar

@@ -1,0 +1,3 @@
+[sudo: authenticate] Password: 
+sudo: timed out
+Shared connection to 10.10.10.10 closed.

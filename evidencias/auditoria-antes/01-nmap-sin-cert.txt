@@ -1,0 +1,148 @@
+--- nmap: certificado y cifrado TLS (no necesita cliente mTLS) ---
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-12-13 16:40 +0000
+Nmap scan report for taller.lab (10.10.10.10)
+Host is up (0.00059s latency).
+
+PORT    STATE SERVICE
+443/tcp open  https
+| ssl-cert: Subject: commonName=taller.lab/organizationName=Taller Moreno Lab
+| Subject Alternative Name: DNS:taller.lab, IP Address:192.168.13.134, IP Address:10.10.10.10
+| Issuer: commonName=Taller Moreno Lab CA/organizationName=Taller Moreno Lab
+| Public Key type: ec
+| Public Key bits: 256
+| Signature Algorithm: ecdsa-with-SHA256
+| Not valid before: 2026-12-12T21:22:21
+| Not valid after:  2027-12-12T21:22:21
+| MD5:     f661 86ad 8405 8064 47d9 717e be0c dd05
+| SHA-1:   8d61 d681 9a45 aa61 b390 b253 1afa 76b9 2dd1 b8eb
+|_SHA-256: 04a6 ae96 493e cc43 4747 4224 5c30 da4b 841d ffad 0c4a ca9a bf08 3d94 9adf 9991
+| ssl-enum-ciphers: 
+|   TLSv1.2: 
+|     ciphers: 
+|       TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_128_CCM (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_256_CCM (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_ARIA_128_GCM_SHA256 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_ARIA_256_GCM_SHA384 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_CBC_SHA384 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A
+|     compressors: 
+|       NULL
+|     cipher preference: client
+|   TLSv1.3: 
+|     ciphers: 
+|       TLS_AKE_WITH_AES_128_GCM_SHA256 (ecdh_x25519) - A
+|       TLS_AKE_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - A
+|       TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (ecdh_x25519) - A
+|     cipher preference: client
+|_  least strength: A
+
+Nmap done: 1 IP address (1 host up) scanned in 0.24 seconds
+
+--- nmap: categorias default, safe y vuln contra el 443 (sin certificado de cliente) ---
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-12-13 16:40 +0000
+Pre-scan script results:
+|_hostmap-robtex: *TEMPORARILY DISABLED* due to changes in Robtex's API. See https://www.robtex.com/api/
+Bug in broadcast-upnp-info: no string output.
+| broadcast-wsdd-discover: 
+|   Devices
+|     192.168.13.1
+|         Message id: 6c8af5a9-6952-4824-a70a-4889107d6189
+|         Address: http://192.168.13.1:5357/f903c862-9e6e-408d-bf6f-e22e23441d71/
+|_        Type: Device pub:Computer
+|_http-robtex-shared-ns: *TEMPORARILY DISABLED* due to changes in Robtex's API. See https://www.robtex.com/api/
+| targets-asn: 
+|_  targets-asn.asn is a mandatory parameter
+Nmap scan report for taller.lab (10.10.10.10)
+Host is up (0.00052s latency).
+
+PORT    STATE SERVICE
+443/tcp open  https
+|_http-xssed: ERROR: Script execution failed (use -d to debug)
+|_http-mobileversion-checker: No mobile version detected.
+| http-headers: 
+|   Date: Sun, 13 Dec 2026 16:41:16 GMT
+|   Server: Apache
+|   Content-Length: 362
+|   Connection: close
+|   Content-Type: text/html; charset=iso-8859-1
+|   
+|_  (Request type: GET)
+|_http-fetch: Please enter the complete path of the directory to save data in.
+|_http-referer-checker: Couldn't find any cross-domain scripts.
+|_http-date: Sun, 13 Dec 2026 16:41:09 GMT; -3s from local time.
+|_http-dombased-xss: Couldn't find any DOM based XSS.
+|_http-aspnet-debug: ERROR: Script execution failed (use -d to debug)
+|_http-title: 400 Bad Request
+|_http-stored-xss: Couldn't find any stored XSS vulnerabilities.
+| http-security-headers: 
+|   Strict_Transport_Security: 
+|_    HSTS not configured in HTTPS Server
+|_ssl-date: TLS randomness does not represent time
+|_http-csrf: Couldn't find any CSRF vulnerabilities.
+| ssl-cert: Subject: commonName=taller.lab/organizationName=Taller Moreno Lab
+| Subject Alternative Name: DNS:taller.lab, IP Address:192.168.13.134, IP Address:10.10.10.10
+| Not valid before: 2026-12-12T21:22:21
+|_Not valid after:  2027-12-12T21:22:21
+| http-slowloris-check: 
+|   VULNERABLE:
+|   Slowloris DOS attack
+|     State: LIKELY VULNERABLE
+|     IDs:  CVE:CVE-2007-6750
+|       Slowloris tries to keep many connections to the target web server open and hold
+|       them open as long as possible.  It accomplishes this by opening connections to
+|       the target web server and sending a partial request. By doing so, it starves
+|       the http server's resources causing Denial Of Service.
+|       
+|     Disclosure date: 2009-09-17
+|     References:
+|       http://ha.ckers.org/slowloris/
+|_      https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-6750
+| http-useragent-tester: 
+|   Status for browser useragent: 400
+|   Allowed User Agents: 
+|     Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+|     libwww
+|     lwp-trivial
+|     libcurl-agent/1.0
+|     PHP/
+|     Python-urllib/2.5
+|     GT::WWW
+|     Snoopy
+|     MFC_Tear_Sample
+|     HTTP::Lite
+|     PHPCrawl
+|     URI::Fetch
+|     Zend_Http_Client
+|     http client
+|     PECL::HTTP
+|     Wget/1.13.4 (linux-gnu)
+|_    WWW-Mechanize/1.34
+|_http-comments-displayer: Couldn't find any comments.
+
+Host script results:
+| port-states: 
+|   tcp: 
+|_    open: 443
+|_fcrdns: PASS (taller.lab)
+| unusual-port: 
+|_  WARNING: this script depends on Nmap's service/version detection (-sV)
+| dns-blacklist: 
+|   SPAM
+|     all.spamrats.com - FAIL
+|     list.quorum.to - SPAM
+|_    bl.nszones.com - SPAM
+|_clock-skew: -3s
+
+Post-scan script results:
+| reverse-index: 
+|_  443/tcp: 10.10.10.10
+Nmap done: 1 IP address (1 host up) scanned in 74.44 seconds

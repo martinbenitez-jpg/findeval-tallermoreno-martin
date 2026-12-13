@@ -1,0 +1,5 @@
+-- Paso 1: inyectar el payload en la nota de la cita 1
+codigo=200
+
+-- Paso 2: leer el panel y comprobar que el script no se escapa
+15:      <td>Ruido al frenar. Revisar pastillas traseras. ZZTEST-1797172320 <script>/*XSS-AUDIT-1797180104*/</script></td>

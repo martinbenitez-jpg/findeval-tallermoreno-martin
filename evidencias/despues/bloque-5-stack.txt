@@ -66,3 +66,7 @@ Sin credenciales ni claves detectadas. Contenido:
 ./tests/Unit/TarifasTest.php
 
 ## 8. Commit local (sin push)
+2803c05 Tests PHPUnit: unitarios de tarifas e integracion con la BD de minimos privilegios (requisito 11)
+Recuerda hacer tu el push: cd ~/findeval-tallermoreno-martin && git push origin main
+
+===== FIN (fallos: 0) =====

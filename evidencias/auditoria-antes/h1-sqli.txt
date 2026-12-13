@@ -1,0 +1,39 @@
+-- Paso 1: credenciales invalidas (linea base)
+HTTP/1.1 200 OK
+Date: Sun, 13 Dec 2026 16:41:44 GMT
+Server: Apache
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=4e8d2a74e9b5d3d711208390c8851d64; path=/; secure; HttpOnly; SameSite=Lax
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'
+Vary: Accept-Encoding
+Content-Length: 499
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Acceso — Taller Moreno</title></head>
+<body>
+
+-- Paso 2: payload de inyeccion en el campo email
+HTTP/1.1 302 Found
+Date: Sun, 13 Dec 2026 16:41:44 GMT
+Server: Apache
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=22389900ab303bc6de87335370b910c9; path=/; secure; HttpOnly; SameSite=Lax
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'
+Location: panel.php
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+
