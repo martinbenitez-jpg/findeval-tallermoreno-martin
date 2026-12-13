@@ -2,9 +2,6 @@
 // Acceso al panel del taller
 include_once __DIR__ . '/db.php';
 
-if (isset($_GET['sid'])) {
-    session_id($_GET['sid']);          // el terminal del mostrador reutiliza la sesión del navegador interno
-}
 session_start();
 
 $error = '';
