@@ -11,7 +11,7 @@ healthcheck	localhost
 mariadb.sys	localhost
 root	localhost
 Grants for tallermoreno@%
-GRANT USAGE ON *.* TO `tallermoreno`@`%` IDENTIFIED BY PASSWORD '*1CF20A7E03C15FA255FEC51C816F35EBD9C7DABD'
+GRANT USAGE ON *.* TO `tallermoreno`@`%` IDENTIFIED BY PASSWORD '<hash-omitido>'
 GRANT ALL PRIVILEGES ON `tallermoreno`.* TO `tallermoreno`@`%`
 
 ## 2. Aplicar minimos privilegios
@@ -26,7 +26,7 @@ healthcheck	localhost
 mariadb.sys	localhost
 root	localhost
 Grants for tallermoreno@%
-GRANT USAGE ON *.* TO `tallermoreno`@`%` IDENTIFIED BY PASSWORD '*1CF20A7E03C15FA255FEC51C816F35EBD9C7DABD'
+GRANT USAGE ON *.* TO `tallermoreno`@`%` IDENTIFIED BY PASSWORD '<hash-omitido>'
 GRANT SELECT, INSERT, UPDATE, DELETE ON `tallermoreno`.* TO `tallermoreno`@`%`
 
 ## 4. Pruebas desde el usuario de la aplicacion

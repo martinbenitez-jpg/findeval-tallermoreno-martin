@@ -1,0 +1,36 @@
+===== BLOQUE 4: PRUEBA FINAL DE LA APLICACION  2026-12-13T14:32:00+00:00 =====
+Datos de prueba: nota 'ZZTEST-1797172320' en la cita 1 y foto zz-prueba-1797172320.png
+
+## 1. Acceso
+Panel sin sesion redirige al login                   esperado=^302$     obtenido=302   OK
+Login con clave incorrecta (no entra)                esperado=^200$     obtenido=200   OK
+Login correcto                                       esperado=^302$     obtenido=302   OK
+
+## 2. Lectura (SELECT)
+Panel muestra 'Citas de la semana'                   OK
+Panel muestra al usuario ('bienvenido')              OK
+
+## 3. Escritura (UPDATE con el usuario de BD limitado)
+Cambiar estado de la cita 1                          esperado=^200$     obtenido=200   OK
+Anadir nota a la cita 1                              esperado=^200$     obtenido=200   OK
+La nota se guardo y se lee de vuelta                 OK
+(Si la linea anterior falla pero los codigos son 200, la escritura fue denegada en silencio o el panel no muestra las notas: pasame esta salida.)
+
+## 4. Subida de ficheros
+subir.php confirma 'Foto guardada'                   OK
+El fichero aparece en uploads/ del host              esperado=^[1-9]    obtenido=1     OK
+Y no es accesible por URL (uploads/)                 esperado=^403$     obtenido=403   OK
+
+## 5. Presupuestos
+presupuesto.php (por defecto)                        esperado=^200$     obtenido=200   OK
+PRES-2026-001.txt devuelve contenido                 esperado=^[1-9][0-9]*$ obtenido=213   OK
+tarifas.php                                          esperado=^(200|302)$ obtenido=200   OK
+
+## 6. Pestana 'Estado del servidor' (info.php)
+info.php: 404 (limitacion conocida, ADR-008)         esperado=^404$     obtenido=404   OK
+
+## 7. Salir
+salir.php redirige                                   esperado=^302$     obtenido=302   OK
+Tras salir, el panel pide login                      esperado=^302$     obtenido=302   OK
+
+RESULTADO: 0 comprobacion(es) fallida(s)
