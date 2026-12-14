@@ -9,3 +9,4 @@ uploads/
 deploy/.env
 vendor/
 .phpunit.cache/
+deploy/scripts/commit-seguro.sh
